@@ -3,10 +3,10 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  base: '/Macquarie-Simulation-/',
   plugins: [react(), tailwindcss()],
   test: {
     environment: 'node',
     globals: true,
-    base: '/Macquarie-Simulation-/',
   },
 });
