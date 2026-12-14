@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-app: #f5f6f8;
+    --bg-card: #ffffff;
+    --bg-subtle: #f0f2f5;
+    --bg-elevated: #e8ebf0;
+    --border-hairline: #e1e5ec;
+    --border-strong: #cfd5e0;
+
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+
+    --accent: #0f766e;
+    --accent-hover: #0d645d;
+    --accent-soft: #e6f4f2;
+    --accent-border: #99d6cf;
+    --accent-text: #0f766e;
+
+    --positive: #047857;
+    --positive-soft: #ecfdf5;
+    --positive-border: #a7f3d0;
+
+    --warning: #b45309;
+    --warning-soft: #fffbeb;
+    --warning-border: #fde68a;
+
+    --danger: #be123c;
+    --danger-soft: #fff1f2;
+    --danger-border: #fecdd3;
+
+    --info: #1d4ed8;
+    --info-soft: #eff6ff;
+    --info-border: #bfdbfe;
+
+    --slider-track: #d6dbe4;
+    --slider-thumb-bg: #ffffff;
+    --slider-thumb-border: #0f766e;
+
+    --scroll-track: #f0f2f5;
+    --scroll-thumb: #cbd2dd;
+    --scroll-thumb-hover: #94a3b8;
+  }
+
+  .dark {
+    --bg-app: #101216;
+    --bg-card: #171a21;
+    --bg-subtle: #1e222b;
+    --bg-elevated: #252a35;
+    --border-hairline: #282d39;
+    --border-strong: #373e4f;
+
+    --text-primary: #f3f4f6;
+    --text-secondary: #a1a9b8;
+    --text-muted: #768091;
+
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: rgba(45, 212, 191, 0.12);
+    --accent-border: rgba(45, 212, 191, 0.35);
+    --accent-text: #5eead4;
+
+    --positive: #34d399;
+    --positive-soft: rgba(16, 185, 129, 0.12);
+    --positive-border: rgba(16, 185, 129, 0.35);
+
+    --warning: #fbbf24;
+    --warning-soft: rgba(245, 158, 11, 0.12);
+    --warning-border: rgba(245, 158, 11, 0.35);
+
+    --danger: #fb7185;
+    --danger-soft: rgba(244, 63, 94, 0.12);
+    --danger-border: rgba(244, 63, 94, 0.35);
+
+    --info: #60a5fa;
+    --info-soft: rgba(59, 130, 246, 0.12);
+    --info-border: rgba(59, 130, 246, 0.35);
+
+    --slider-track: #2e3442;
+    --slider-thumb-bg: #171a21;
+    --slider-thumb-border: #2dd4bf;
+
+    --scroll-track: #14171d;
+    --scroll-thumb: #2e3442;
+    --scroll-thumb-hover: #4b5568;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-app);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .surface-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Precision range sliders */
+input[type='range'].atlas-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].atlas-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--slider-track);
+}
+input[type='range'].atlas-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--slider-thumb-bg);
+  border: 2px solid var(--slider-thumb-border);
+  margin-top: -5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+input[type='range'].atlas-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+  background: var(--slider-thumb-border);
+}
+input[type='range'].atlas-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

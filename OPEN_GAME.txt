@@ -1,0 +1,11 @@
+Macquarie Atlas - How to Open
+
+Currently running at:
+http://localhost:5174/
+
+Other ways to open it in your browser:
+1. Double-click "Start Game.command" in this folder (starts the server and opens your browser automatically).
+2. Open Terminal in this folder and run:
+   npm run dev -- --open
+3. Open Terminal in this folder, run "npm run dev", and paste the http://localhost:... link it prints into any browser.
+4. Production preview: run "npm run build" and then "npm run preview -- --open".
